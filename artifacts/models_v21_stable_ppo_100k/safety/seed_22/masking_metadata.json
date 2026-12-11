@@ -1,0 +1,19 @@
+{
+  "condition": "trained",
+  "label": "V21 smaller PPO updates; V20 rewards; V19 observations; fresh 100k",
+  "mask_rule": "target-lane-boundary-and-reachability-only-v1",
+  "seed": 22,
+  "requested_timesteps": 100000,
+  "device": "cuda:0",
+  "versions": {
+    "stable-baselines3": "2.9.2a0",
+    "sb3-contrib": "2.9.0",
+    "torch": "2.11.0+cu128",
+    "highway-env": "1.12.1",
+    "gymnasium": "1.3.0"
+  },
+  "status": "SUCCEEDED",
+  "source_config_sha256": "731ba700d6574161428aa9daddd4612885ad941c90b17bcc8ce8ed2c3c3da81d",
+  "actual_timesteps": 100352,
+  "model_sha256": "d14b9693e597eebda69b3db0600ef5f6a7ab7c9565f9bf04522f899bcc87af64"
+}

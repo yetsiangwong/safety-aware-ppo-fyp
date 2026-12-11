@@ -1,0 +1,16 @@
+{
+  "steps": 100352,
+  "episodes": 392,
+  "collision_episodes": 65,
+  "closing_risk_steps": 2674,
+  "ttc_below_3_steps": 597,
+  "gap_below_5_steps": 239,
+  "risky_action_counts": {
+    "0": 185,
+    "1": 1233,
+    "2": 176,
+    "3": 208,
+    "4": 872
+  },
+  "note": "Pre-action step counts, not independent episodes. Closing risk: closing>0.5 and (TTC<5 or THW<1.5). Counts describe this training run, not exact evaluation-state coverage."
+}

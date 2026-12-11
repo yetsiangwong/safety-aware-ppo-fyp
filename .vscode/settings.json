@@ -1,0 +1,27 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}\\src",
+    "${workspaceFolder}\\vendor\\HighwayEnv",
+    "${workspaceFolder}\\vendor\\stable-baselines3"
+  ],
+  "python.analysis.exclude": [
+    "${workspaceFolder}\\.venv",
+    "${workspaceFolder}\\artifacts",
+    "${workspaceFolder}\\results",
+    "${workspaceFolder}\\vendor"
+  ],
+  "python.terminal.activateEnvironment": true,
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.egg-info": true,
+    ".venv": true,
+    "*.log": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/vendor/**": true,
+    "**/artifacts/**": true
+  }
+}

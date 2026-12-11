@@ -1,0 +1,57 @@
+{
+  "environment": {
+    "id": "highway-fast-v0",
+    "lanes_count": 3,
+    "vehicles_count": 12,
+    "vehicles_density": 1.2,
+    "duration": 10,
+    "simulation_frequency": 5,
+    "policy_frequency": 5,
+    "collision_reward": -1.0,
+    "right_lane_reward": 0.1,
+    "high_speed_reward": 0.4,
+    "lane_change_reward": 0.0,
+    "reward_speed_range": [20, 30],
+    "normalize_reward": true,
+    "observation": {
+      "type": "Kinematics",
+      "vehicles_count": 10,
+      "features": ["presence", "x", "y", "vx", "vy"],
+      "absolute": false,
+      "normalize": true,
+      "order": "sorted"
+    },
+    "action": {"type": "DiscreteMetaAction"}
+  },
+  "risk": {
+    "near_miss_ttc_s": 3.0,
+    "safe_headway_s": 1.5,
+    "min_gap_m": 5.0
+  },
+  "reward": {
+    "collision": -2.0,
+    "near_miss": -0.6,
+    "unsafe_headway": -0.4,
+    "lane_change": -0.05,
+    "speed": 0.35,
+    "acceleration": -0.05,
+    "jerk": -0.025,
+    "target_speed_mps": 25.0,
+    "speed_tolerance_mps": 10.0,
+    "acceleration_scale": 5.0,
+    "jerk_scale": 10.0
+  },
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 64,
+    "batch_size": 32,
+    "n_epochs": 1,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "policy_kwargs": {"net_arch": [64, 64]}
+  }
+}
+

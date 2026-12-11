@@ -1,0 +1,19 @@
+# Local Python environment and generated caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.claude/
+.env
+.env.*
+!.env.example
+# Retain final models and summaries; exclude generated intermediates.
+artifacts/runtime/
+artifacts/**/checkpoints/
+artifacts/**/tensorboard/
+results/**/traces/
+# Editor and operating-system local files
+.vscode/*.log
+.DS_Store
+Thumbs.db

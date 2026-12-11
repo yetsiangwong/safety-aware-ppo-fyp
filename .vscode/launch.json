@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SafeDrive: Debug 3D Showcase",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "safety_aware_driving.world3d.server",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "SafeDrive: Debug Training (Smoke)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\train.py",
+      "args": ["--config", "configs/smoke.json", "--variant", "both", "--seeds", "7", "--timesteps", "128", "--output-dir", "artifacts/smoke_models"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
+

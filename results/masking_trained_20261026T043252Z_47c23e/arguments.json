@@ -1,0 +1,186 @@
+{
+  "condition": "trained",
+  "mask_rule": "target-lane-boundary-and-reachability-only-v1",
+  "seeds": [
+    22
+  ],
+  "scenes": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419
+  ],
+  "repeats": [
+    [
+      "deterministic",
+      null
+    ],
+    [
+      "stochastic",
+      501
+    ],
+    [
+      "stochastic",
+      502
+    ],
+    [
+      "stochastic",
+      503
+    ],
+    [
+      "stochastic",
+      504
+    ],
+    [
+      "stochastic",
+      505
+    ]
+  ],
+  "versions": {
+    "stable-baselines3": "2.9.2a0",
+    "sb3-contrib": "2.9.0",
+    "torch": "2.11.0+cu128",
+    "highway-env": "1.12.1",
+    "gymnasium": "1.3.0"
+  },
+  "device": "cuda:0",
+  "labels": {
+    "none": "PPO (v12 rewards, no mask)",
+    "posthoc": "PPO + invalid-action mask (evaluation-only diagnostic)",
+    "trained": "V23 fair baseline: default highway-env reward; V21 config, observations, mask, PPO; fresh 100k"
+  },
+  "sampling_seed_formula": "(policy_seed*1000003+scene) % (2**63-1)",
+  "models": [
+    {
+      "condition": "trained",
+      "training_seed": 22,
+      "path": "D:\\Year 3\\FYP\\Final Project\\artifacts\\models_v23_fair_baseline_100k\\baseline\\seed_22\\model.zip",
+      "sha256": "6ea36787f3a0bdac72dd255466c8bdb6f6be899c12cdbfd0acf51bb8bd810a84",
+      "config": {
+        "environment": {
+          "id": "highway-v0",
+          "lanes_count": 4,
+          "vehicles_count": 60,
+          "vehicles_density": 1.5,
+          "duration": 60,
+          "simulation_frequency": 15,
+          "policy_frequency": 5,
+          "collision_reward": -1,
+          "right_lane_reward": 0.1,
+          "high_speed_reward": 0.4,
+          "lane_change_reward": 0,
+          "reward_speed_range": [
+            20,
+            30
+          ],
+          "normalize_reward": true,
+          "observation": {
+            "type": "Kinematics",
+            "vehicles_count": 15,
+            "features": [
+              "presence",
+              "x",
+              "y",
+              "vx",
+              "vy"
+            ],
+            "absolute": false,
+            "normalize": true,
+            "order": "sorted"
+          },
+          "action": {
+            "type": "DiscreteMetaAction",
+            "target_speeds": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30
+            ]
+          },
+          "explicit_risk_features": true,
+          "adjacent_risk_features": true,
+          "maneuver_features": true,
+          "longitudinal_features": true
+        },
+        "risk": {
+          "near_miss_ttc_s": 3,
+          "safe_headway_s": 1.5,
+          "min_gap_m": 5,
+          "lane_change_cooldown_s": 3
+        },
+        "reward": {
+          "collision": -2,
+          "near_miss": -0.6,
+          "unsafe_headway": -0.4,
+          "lane_change": -0.02,
+          "speed": 0.35,
+          "acceleration": -0.05,
+          "jerk": -0.025,
+          "target_speed_mps": 25,
+          "speed_tolerance_mps": 10,
+          "acceleration_scale": 5,
+          "jerk_scale": 10,
+          "unsafe_lane_change": -0.6,
+          "repeated_lane_change": -0.1,
+          "useful_lane_change": 0.3,
+          "useful_change_cooldown_s": 8,
+          "useful_change_min_gain_mps": 2,
+          "useful_change_max_gap_m": 60,
+          "useful_change_timeout_s": 5,
+          "invalid_lane_change": -0.05,
+          "jerk_cost_cap": 10,
+          "risk_speed_discount": 1,
+          "low_speed_ramp": 1,
+          "invalid_lane_change_increment": 0.05,
+          "invalid_lane_change_max_penalty": 0.2,
+          "clear_acceleration_comfort_factor": 0.1,
+          "sustained_following_risk": -0.15,
+          "braking_response_deficit": -0.15,
+          "unsafe_corridor_exposure": -0.15
+        },
+        "ppo": {
+          "learning_rate": 0.0001,
+          "n_steps": 2048,
+          "batch_size": 128,
+          "n_epochs": 10,
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.01,
+          "vf_coef": 0.5,
+          "policy_kwargs": {
+            "net_arch": [
+              256,
+              256
+            ]
+          },
+          "target_kl": 0.02
+        }
+      }
+    }
+  ]
+}

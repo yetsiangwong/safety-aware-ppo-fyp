@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeDrive 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <section id="panel">
+    <header>
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/>
+          <path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/>
+        </svg>
+        <div>
+          <h1>SafeDrive 3D</h1>
+          <p>V21 final model · safety-aware PPO</p>
+        </div>
+      </div>
+      <button id="collapse" class="icon-btn" title="Hide or show the controls">–</button>
+    </header>
+    <div class="group">
+      <label>Scene</label>
+      <div class="seg" id="scene"></div>
+    </div>
+    <div class="group">
+      <label>Weather</label>
+      <div class="seg wrap" id="weather"></div>
+    </div>
+    <div class="group" id="event-group">
+      <label>Highway event</label>
+      <select id="event"></select>
+    </div>
+    <div class="group row card">
+      <label class="switch"><input type="checkbox" id="guard"><span></span></label>
+      <div>
+        <div class="switch-title">Safety guard (rule)</div>
+        <div class="hint" id="guard-hint">Brakes when time-to-collision with a visible car ahead is under 3 s.</div>
+      </div>
+    </div>
+    <details>
+      <summary>Advanced</summary>
+      <div class="group row2">
+        <div><label>Model seed</label><select id="seed"></select></div>
+        <div><label>Scene number</label><input id="scene-seed" type="number" min="0"></div>
+      </div>
+    </details>
+    <button id="run" class="primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>
+      Run simulation
+    </button>
+    <div class="controls">
+      <button id="play" disabled>Play</button>
+      <button id="restart" disabled>Replay</button>
+      <div class="seg small" id="speed"></div>
+    </div>
+    <div class="group">
+      <label>Camera</label>
+      <div class="seg small" id="camera"></div>
+      <button id="follow" class="hidden">Back to AI car</button>
+      <div class="hint">Drag the view to look along the road · right-drag to rotate · wheel to zoom · double-click to return</div>
+    </div>
+  </section>
+
+  <div id="banner" class="hidden"></div>
+
+  <section id="hud" class="hidden">
+    <div class="speedo">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="50" pathLength="100"/>
+        <circle id="speed-arc" class="arc" cx="60" cy="60" r="50" pathLength="100"/>
+      </svg>
+      <div class="read"><span id="kmh">0</span><small>km/h</small></div>
+    </div>
+    <div class="risk">
+      <div class="metric" id="ttc-cell">
+        <label>Time to collision</label>
+        <b id="ttc">—</b>
+        <div class="meter"><i id="ttc-bar"></i></div>
+      </div>
+      <div class="metric" id="thw-cell">
+        <label>Headway</label>
+        <b id="thw">—</b>
+        <div class="meter"><i id="thw-bar"></i></div>
+      </div>
+    </div>
+    <div class="cells">
+      <div><label>Time</label><b id="time">0:00</b></div>
+      <div><label>Lane</label><b id="lane">—</b></div>
+      <div><label>Grade</label><b id="grade">0%</b></div>
+      <div><label>Cars seen</label><b id="seen">—</b></div>
+      <div><label>Near misses</label><b id="near">0</b></div>
+      <div><label>Lane changes</label><b id="changes">0</b></div>
+    </div>
+    <div class="decision" id="decision-box">
+      <label>Model decision</label>
+      <div class="action"><span class="glyph" id="decision-icon"></span><b id="decision">—</b></div>
+      <div id="rule" class="rule hidden"></div>
+    </div>
+    <div id="signal" class="signal hidden">
+      <div class="lamps"><i class="r"></i><i class="a"></i><i class="g"></i></div>
+      <div><b id="signal-dist">—</b><small id="signal-turn"></small></div>
+    </div>
+  </section>
+
+  <aside id="legend">
+    <h2>Legend</h2>
+    <div><i style="background:#22c55e"></i>V21 AI car</div>
+    <div><i style="background:#f97316"></i>Scripted event car</div>
+    <div><i style="background:#93c5fd"></i>Simulated traffic</div>
+    <div><i style="background:#9ca3af"></i>Scenery traffic (not simulated)</div>
+    <p id="condition"></p>
+    <p>Left-hand traffic display (mirror of HighwayEnv). Simulation only.</p>
+    <p id="fps"></p>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

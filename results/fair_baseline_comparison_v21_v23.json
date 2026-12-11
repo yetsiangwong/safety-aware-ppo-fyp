@@ -1,0 +1,215 @@
+{
+  "note": "Same config, observations, mask, PPO, budget, training seeds and scenes; only the training reward differs. Paired by training seed and scene. Scripted cases are stress tests; whether an event fires depends on the ego, so their pairs are indicative only.",
+  "final_validation": {
+    "normal": {
+      "v21": {
+        "episodes": 90,
+        "event_fired": 0,
+        "collisions": 5,
+        "collisions_after_event": 0,
+        "near_misses_per_minute": 0.04130900464098116,
+        "median_min_ttc_s": 11.320976710106487,
+        "average_speed_mps": 19.494092549193525,
+        "stalled_episodes": 0,
+        "completed_lane_changes_per_minute": 0.1365730279787575,
+        "mean_abs_jerk_mps3": 0.4146132534393652
+      },
+      "v23_baseline": {
+        "episodes": 90,
+        "event_fired": 0,
+        "collisions": 48,
+        "collisions_after_event": 0,
+        "near_misses_per_minute": 1.6228397063962963,
+        "median_min_ttc_s": 0.3043870247118755,
+        "average_speed_mps": 19.271005449712824,
+        "stalled_episodes": 90,
+        "completed_lane_changes_per_minute": 1.280766346302397,
+        "mean_abs_jerk_mps3": 6.869539685136401
+      },
+      "paired_collisions": {
+        "pairs": 90,
+        "baseline_only_collisions": 46,
+        "v21_only_collisions": 3,
+        "exact_mcnemar_p": 6.981082378842984e-11
+      }
+    },
+    "sudden_brake": {
+      "v21": {
+        "episodes": 60,
+        "event_fired": 29,
+        "collisions": 21,
+        "collisions_after_event": 21,
+        "near_misses_per_minute": 1.3526031055878271,
+        "median_min_ttc_s": 5.153477116454441,
+        "average_speed_mps": 17.724718399057988,
+        "stalled_episodes": 0,
+        "completed_lane_changes_per_minute": 0.8605098117425569,
+        "mean_abs_jerk_mps3": 2.3928801733758776
+      },
+      "v23_baseline": {
+        "episodes": 60,
+        "event_fired": 42,
+        "collisions": 38,
+        "collisions_after_event": 38,
+        "near_misses_per_minute": 2.3592258717299073,
+        "median_min_ttc_s": 7.405178158237535e-08,
+        "average_speed_mps": 17.3365016744809,
+        "stalled_episodes": 60,
+        "completed_lane_changes_per_minute": 2.315111552227017,
+        "mean_abs_jerk_mps3": 7.6233916057699505
+      },
+      "paired_collisions": {
+        "pairs": 60,
+        "baseline_only_collisions": 27,
+        "v21_only_collisions": 10,
+        "exact_mcnemar_p": 0.007632078602910042
+      }
+    },
+    "cut_in": {
+      "v21": {
+        "episodes": 60,
+        "event_fired": 21,
+        "collisions": 5,
+        "collisions_after_event": 5,
+        "near_misses_per_minute": 0.3310683341421046,
+        "median_min_ttc_s": 7.766355132001648,
+        "average_speed_mps": 18.173733198306536,
+        "stalled_episodes": 0,
+        "completed_lane_changes_per_minute": 0.6151953182690888,
+        "mean_abs_jerk_mps3": 1.6790268112015039
+      },
+      "v23_baseline": {
+        "episodes": 60,
+        "event_fired": 33,
+        "collisions": 7,
+        "collisions_after_event": 4,
+        "near_misses_per_minute": 1.6140062179793748,
+        "median_min_ttc_s": 1.758797006043601,
+        "average_speed_mps": 17.340469343898828,
+        "stalled_episodes": 60,
+        "completed_lane_changes_per_minute": 1.736802578142917,
+        "mean_abs_jerk_mps3": 7.450504188059597
+      },
+      "paired_collisions": {
+        "pairs": 60,
+        "baseline_only_collisions": 7,
+        "v21_only_collisions": 5,
+        "exact_mcnemar_p": 0.7744140625
+      }
+    },
+    "stopped_vehicle": {
+      "v21": {
+        "episodes": 60,
+        "event_fired": 60,
+        "collisions": 31,
+        "collisions_after_event": 31,
+        "near_misses_per_minute": 2.691577910531937,
+        "median_min_ttc_s": 0.07106338519547717,
+        "average_speed_mps": 15.27214896404682,
+        "stalled_episodes": 0,
+        "completed_lane_changes_per_minute": 0.6352132435465768,
+        "mean_abs_jerk_mps3": 3.070559986650454
+      },
+      "v23_baseline": {
+        "episodes": 60,
+        "event_fired": 60,
+        "collisions": 18,
+        "collisions_after_event": 18,
+        "near_misses_per_minute": 1.922852687567695,
+        "median_min_ttc_s": 1.9560175540560176,
+        "average_speed_mps": 16.9547063611792,
+        "stalled_episodes": 60,
+        "completed_lane_changes_per_minute": 1.5321745536956621,
+        "mean_abs_jerk_mps3": 7.359752327913116
+      },
+      "paired_collisions": {
+        "pairs": 60,
+        "baseline_only_collisions": 9,
+        "v21_only_collisions": 22,
+        "exact_mcnemar_p": 0.029449373483657837
+      }
+    },
+    "traffic_slowdown": {
+      "v21": {
+        "episodes": 60,
+        "event_fired": 60,
+        "collisions": 0,
+        "collisions_after_event": 0,
+        "near_misses_per_minute": 0.08333333333333333,
+        "median_min_ttc_s": 6.543192053802806,
+        "average_speed_mps": 15.315990783410138,
+        "stalled_episodes": 1,
+        "completed_lane_changes_per_minute": 0.5333333333333333,
+        "mean_abs_jerk_mps3": 2.041501833282796
+      },
+      "v23_baseline": {
+        "episodes": 60,
+        "event_fired": 60,
+        "collisions": 51,
+        "collisions_after_event": 51,
+        "near_misses_per_minute": 4.054617758803886,
+        "median_min_ttc_s": 3.9430767971209226e-11,
+        "average_speed_mps": 15.204840549671879,
+        "stalled_episodes": 60,
+        "completed_lane_changes_per_minute": 3.4711773016233556,
+        "mean_abs_jerk_mps3": 8.75495979654926
+      },
+      "paired_collisions": {
+        "pairs": 60,
+        "baseline_only_collisions": 51,
+        "v21_only_collisions": 0,
+        "exact_mcnemar_p": 8.881784197001252e-16
+      }
+    }
+  },
+  "development": {
+    "deterministic": {
+      "v21": {
+        "episodes": 75,
+        "collisions": 0,
+        "near_miss_events": 0.04,
+        "average_speed_mps": 18.2802890327799,
+        "mean_abs_jerk_mps3": 1.4902226821314473,
+        "lane_changes_per_minute": 0.7733333333333333
+      },
+      "v23_baseline": {
+        "episodes": 75,
+        "collisions": 2,
+        "near_miss_events": 1.12,
+        "average_speed_mps": 17.43232312580715,
+        "mean_abs_jerk_mps3": 7.365361965595914,
+        "lane_changes_per_minute": 4.3008111070515165
+      },
+      "paired_collisions": {
+        "pairs": 75,
+        "baseline_only_collisions": 2,
+        "v21_only_collisions": 0,
+        "exact_mcnemar_p": 0.5
+      }
+    },
+    "stochastic": {
+      "v21": {
+        "episodes": 375,
+        "collisions": 2,
+        "near_miss_events": 0.06666666666666667,
+        "average_speed_mps": 18.21356268061513,
+        "mean_abs_jerk_mps3": 2.5885591887693575,
+        "lane_changes_per_minute": 2.403254803675856
+      },
+      "v23_baseline": {
+        "episodes": 375,
+        "collisions": 13,
+        "near_miss_events": 0.7013333333333334,
+        "average_speed_mps": 17.276323853707257,
+        "mean_abs_jerk_mps3": 11.181869388915825,
+        "lane_changes_per_minute": 7.276614626138888
+      },
+      "paired_collisions": {
+        "pairs": 375,
+        "baseline_only_collisions": 13,
+        "v21_only_collisions": 2,
+        "exact_mcnemar_p": 0.00738525390625
+      }
+    }
+  }
+}

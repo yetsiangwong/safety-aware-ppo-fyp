@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safety-aware-highway-ppo"
+version = "0.1.0"
+description = "IR-based comparison of baseline and safety-aware PPO in dense HighwayEnv traffic"
+requires-python = ">=3.10"
+dependencies = [
+  "highway-env",
+  "stable-baselines3",
+  "sb3-contrib==2.9.0",
+  "pandas>=2.2,<3",
+  "matplotlib>=3.9,<4",
+  "seaborn>=0.13,<1",
+  "streamlit>=1.42,<2",
+]
+
+[project.scripts]
+safety-showcase = "safety_aware_driving.world3d.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.pyrefly]
+project-includes = ["src", "tests", "train.py", "evaluate.py"]
+project-excludes = [".venv", "vendor", "artifacts", "results", "**/__pycache__"]
+search-path = ["src", "vendor/HighwayEnv", "vendor/stable-baselines3"]
+site-package-path = [".venv/Lib/site-packages"]
+python-interpreter-path = ".venv/Scripts/python.exe"
+python-version = "3.12"
+python-platform = "win32"

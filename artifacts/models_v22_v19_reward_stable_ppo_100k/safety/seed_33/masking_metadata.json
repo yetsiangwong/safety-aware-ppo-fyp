@@ -1,0 +1,19 @@
+{
+  "condition": "trained",
+  "label": "V22 ablation: V19 rewards; V21 smaller PPO updates; V19 observations; fresh 100k",
+  "mask_rule": "target-lane-boundary-and-reachability-only-v1",
+  "seed": 33,
+  "requested_timesteps": 100000,
+  "device": "cuda:0",
+  "versions": {
+    "stable-baselines3": "2.9.2a0",
+    "sb3-contrib": "2.9.0",
+    "torch": "2.11.0+cu128",
+    "highway-env": "1.12.1",
+    "gymnasium": "1.3.0"
+  },
+  "status": "SUCCEEDED",
+  "source_config_sha256": "8d737319a32c74c600d76c7dbd1a113314a17336819e15746551d0a335056595",
+  "actual_timesteps": 100352,
+  "model_sha256": "4c96c7d2d7af42e3b3a17e097afac9dac18e5125ca14e95bee8c7ef5215c4b9a"
+}
